@@ -13,17 +13,33 @@
 #initialisation
 config = open("config.txt", "rt")
 lineStages = []
+lines = []
+FullStageOfLine = []
+stage = 0
+Continue = True
+previousStage = 0
 #---
 def checkStageOfConfig(configLine):
   for i in range(len(configLine)):
     if configLine[i:i+1:] == ":":
-      return i
+      if i:
+        if configLine[i-1:i:] == "w" or configLine[i-1:i:] == "x":
+          return i - 1
+        else:
+          return i
+      else:
+        return 0
       break
 #---
 for i in config:
   lineStages.append(checkStageOfConfig(i))
-print(lineStages)
+  FullStageOfLine.append()
+  lines.append(i)
 
+while Continue:
+  indices = [i for i, x in enumerate(lineStages) if x == stage]
+
+  stage += 1
 #---
 #end
 config.close()
