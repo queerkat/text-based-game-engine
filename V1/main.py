@@ -62,7 +62,7 @@ while Continue:
   PlayerStoryIndex = intBlock.index(PlayerStory)
   if intBlock[PlayerStoryIndex] != LineBlock[PlayerStoryIndex]:
     Continue = False
-    print(text[intBlock.index(PlayerStory)]))
+    print(text[intBlock.index(PlayerStory)])
   optionalPaths = []
   numberOfChoices = 0
   stage += 1
