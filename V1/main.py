@@ -14,10 +14,16 @@
 config = open("config.txt", "rt")
 lineStages = []
 lines = []
-FullStageOfLine = []
+LineBlock = []
 stage = 0
 Continue = True
 previousStage = 0
+PlayerStory = ""
+numberOfChoices = 0
+optionalPaths = []
+text = []
+intBlock = []
+PlayerStoryIndex = 0
 #---
 def checkStageOfConfig(configLine):
   for i in range(len(configLine)):
@@ -30,16 +36,36 @@ def checkStageOfConfig(configLine):
       else:
         return 0
       break
+def checkBlock(configLine):
+  for i in range(len(configLine)):
+    if configLine[i:i+1:] == ":":
+      return configLine[:i:]
+      break
 #---
-for i in config:
-  lineStages.append(checkStageOfConfig(i))
-  FullStageOfLine.append()
-  lines.append(i)
+for line in config:
+  lineStages.append(checkStageOfConfig(line))
+  lines.append(line[:len(line)-1:])
+  LineBlock.append(checkBlock(line))
+  text.append(line[len(checkBlock(line))+3:len(line)-2:])
+  intBlock.append(line[:checkStageOfConfig(line):])
 
 while Continue:
   indices = [i for i, x in enumerate(lineStages) if x == stage]
-
+  for i in range(len(indices)):
+    if LineBlock[i][:lineStages[i]:] == PlayerStory:
+      numberOfChoices += 1
+      optionalPaths.append(LineBlock[i][:lineStages[i+1]:])
+  
+  UserChoice = int(input(text[intBlock.index(PlayerStory)]))
+  #do input validation
+  PlayerStory += str(UserChoice)
+  PlayerStoryIndex = intBlock.index(PlayerStory)
+  if intBlock[PlayerStoryIndex] != LineBlock[PlayerStoryIndex]:
+    Continue = False
+  optionalPaths = []
+  numberOfChoices = 0
   stage += 1
+
 #---
 #end
 config.close()
