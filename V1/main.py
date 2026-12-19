@@ -63,7 +63,7 @@ while Continue:
   if intBlock[PlayerStoryIndex] != LineBlock[PlayerStoryIndex]:
     Continue = False
     print(text[intBlock.index(PlayerStory)])
-    endType = LineBlock[len(intBlock):len(intBlock) + 1:]
+    endType = LineBlock[PlayerStoryIndex][len(LineBlock[PlayerStoryIndex])-1::]
     if endType == "w":
       print("You win!")
     if endType == "x":
