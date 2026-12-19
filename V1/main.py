@@ -63,6 +63,11 @@ while Continue:
   if intBlock[PlayerStoryIndex] != LineBlock[PlayerStoryIndex]:
     Continue = False
     print(text[intBlock.index(PlayerStory)])
+    endType = LineBlock[len(intBlock):len(intBlock) + 1:]
+    if endType == "w":
+      print("You win!")
+    if endType == "x":
+      print("You lost")
   optionalPaths = []
   numberOfChoices = 0
   stage += 1
